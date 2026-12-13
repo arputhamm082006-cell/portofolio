@@ -6,6 +6,7 @@ import ContactDetails from '../components/sections/ContactDetails.vue';
 import WorkExperience from '../components/sections/WorkExperience.vue';
 import CareerSkills from '../components/sections/CareerSkills.vue';
 import ProjectsDisplay from '../components/sections/ProjectsDisplay.vue';
+import InterestsPage from '../components/sections/InterestsPage.vue';
 import CvDownload from '../components/sections/CvDownload.vue';
 
 const router = createRouter({
@@ -29,6 +30,7 @@ const router = createRouter({
         { path: 'work', name: 'WorkExperience', component: WorkExperience },
         { path: 'skills', name: 'Skills', component: CareerSkills },
         { path: 'projects', name: 'Projects', component: ProjectsDisplay },
+        { path: 'interests', name: 'Interests', component: InterestsPage },
         { path: 'cv', name: 'CV', component: CvDownload },
       ],
     },

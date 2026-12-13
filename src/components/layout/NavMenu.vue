@@ -37,6 +37,11 @@ const emit = defineEmits(['link-clicked'])
           </router-link>
         </li>
         <li>
+          <router-link to="/docs/interests" exact-active-class="menu-active" @click="emit('link-clicked')">
+            {{ t("domain.interests") }}
+          </router-link>
+        </li>
+        <li>
           <router-link to="/docs/cv" exact-active-class="menu-active" @click="emit('link-clicked')">
             {{ t("domain.cv") }}
           </router-link>
