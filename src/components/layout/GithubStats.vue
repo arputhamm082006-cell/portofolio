@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { ref, onMounted, computed } from 'vue';
-import { GithubStats, ContributionsResult } from './_types/stats';
+import { GithubStats } from './_types/stats';
 import { TrendingDown, TrendingUp } from 'lucide-vue-next';
 import { Octokit } from '@octokit/rest';
-import { graphql } from '@octokit/graphql';
 import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
@@ -26,8 +25,8 @@ const loadingContributions = ref<boolean>(false);
 const errorContributions = ref<UIError>('');
 const lastYearContributions = ref<number>(0);
 
-// Hardcoded token (for demo purposes only—ensure to secure this in production)
-const token = import.meta.env.VITE_GITHUB_TOKEN;
+// Public contribution counts. No token is needed, so no secret reaches the browser.
+const CONTRIBUTIONS_API = 'https://github-contributions-api.jogruber.de/v4/arputhamm082006-cell';
 const CACHE_DURATION = 2 * 60 * 60 * 1000;
 
 const difference = computed(() => Math.abs(currentYearContributions.value - lastYearContributions.value));
@@ -67,51 +66,27 @@ const fetchPublicStats = async() => {
 }
 
 /**
- * Helper: Fetch contributions for a given period by start and end ISO dates
- *
- * @param start Start date in ISO format
- * @param end End date in ISO format
- */
-const fetchContributionsForPeriod = async(start: string, end: string): Promise<number> => {
-  const query = `
-    query($start: DateTime!, $end: DateTime!) {
-      user(login: "arputhamm082006-cell") {
-        contributionsCollection(from: $start, to: $end) {
-          contributionCalendar {
-            totalContributions
-          }
-        }
-      }
-    }
-  `;
-  const result = await graphql<ContributionsResult>(query, {
-    headers: { authorization: `token ${token}` },
-    start,
-    end,
-  });
-  return result.user.contributionsCollection.contributionCalendar.totalContributions;
-}
-
-/**
- * Fetch contributions for a specific year
- *
- * @param year Year to fetch contributions for
- */
-const fetchContributionsForYear = async(year: number): Promise<number> => {
-  const start = new Date(year, 0, 1).toISOString();
-  const end = new Date(year, 11, 31).toISOString();
-
-  return await fetchContributionsForPeriod(start, end);
-}
-
-/**
- * Fetch contributions for the rolling year (365 days) from today
+ * Fetch the total contributions for the rolling last 365 days
  */
 const fetchRollingYearContributions = async(): Promise<number> => {
-  const now = new Date();
-  const oneYearAgo = new Date(now.getTime() - 365 * 24 * 60 * 60 * 1000);
+  const response = await fetch(`${CONTRIBUTIONS_API}?y=last`);
+  if (!response.ok) {
+    throw new Error(`Contribution request failed: ${response.status}`);
+  }
+  const data = await response.json();
+  return Number(data?.total?.lastYear ?? 0);
+}
 
-  return await fetchContributionsForPeriod(oneYearAgo.toISOString(), now.toISOString());
+/**
+ * Fetch the total contributions for every year
+ */
+const fetchYearlyTotals = async(): Promise<Record<string, number>> => {
+  const response = await fetch(`${CONTRIBUTIONS_API}?y=all`);
+  if (!response.ok) {
+    throw new Error(`Contribution request failed: ${response.status}`);
+  }
+  const data = await response.json();
+  return (data?.total ?? {}) as Record<string, number>;
 }
 
 /**
@@ -119,28 +94,21 @@ const fetchRollingYearContributions = async(): Promise<number> => {
  */
 const fetchContributions = async() => {
   try {
-    if (!token) {
-      throw new Error('GitHub token not set');
-    }
     loadingContributions.value = true;
-    // Fetch contributions for the rolling 365-day period (current year contributions)
-    currentYearContributions.value = await fetchRollingYearContributions();
-    // Fetch last calendar year's contributions
+    errorContributions.value = '';
+
+    const [rollingYear, yearlyTotals] = await Promise.all([
+      fetchRollingYearContributions(),
+      fetchYearlyTotals(),
+    ]);
+
     const currentYear = new Date().getFullYear();
-    const lastYear = currentYear - 1;
-    lastYearContributions.value = await fetchContributionsForYear(lastYear);
-    // Calculate all-time contributions from a defined start year (e.g., 2019) to current year
-    const startYear = 2019;
-    const years = [];
-    for (let year = startYear; year <= currentYear; year++) {
-      years.push(year);
-    }
-    // Fetch contributions for each year in the range
-    const contributionsPerYear = await Promise.all(
-      years.map(year => fetchContributionsForYear(year))
+    currentYearContributions.value = rollingYear;
+    lastYearContributions.value = Number(yearlyTotals[String(currentYear - 1)] ?? 0);
+    allTimeContributions.value = Object.values(yearlyTotals).reduce(
+      (sum, count) => sum + Number(count || 0),
+      0
     );
-    // Calculate all-time contributions
-    allTimeContributions.value = contributionsPerYear.reduce((sum, count) => sum + count, 0);
   } catch (error: unknown) {
     errorContributions.value = error as UIError;
   } finally {
@@ -182,7 +150,8 @@ onMounted(async () => {
   const dataLoadedFromStorage = loadStoredData();
   if (!dataLoadedFromStorage) {
     await Promise.all([fetchPublicStats(), fetchContributions()]);
-    // After API calls, store data in localStorage
+    // Store the result only when both requests worked, so an error is not cached.
+    if (githubError.value || errorContributions.value) return;
     localStorage.setItem('githubData', JSON.stringify(githubData.value));
     localStorage.setItem(
       'currentYearContributions',

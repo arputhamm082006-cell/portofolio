@@ -8,14 +8,4 @@ interface GithubStats {
   bio: null | string;
 }
 
-interface ContributionsResult {
-  user: {
-    contributionsCollection: {
-      contributionCalendar: {
-        totalContributions: number;
-      };
-    };
-  };
-}
-
-export type { GithubStats, ContributionsResult };
+export type { GithubStats };

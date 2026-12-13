@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { ExternalLink, Play } from 'lucide-vue-next';
+import { ExternalLink, Play, Square } from 'lucide-vue-next';
 
 const { t } = useI18n();
 
@@ -151,8 +151,25 @@ const groups: InterestGroup[] = [
   },
 ];
 
-// Only one video plays at a time.
+// Only one video plays at a time, and only after a click.
 const playing = ref<string | null>(null);
+
+// Stop the player when it scrolls out of view, so no video runs in the background.
+function stopWhenOffScreen() {
+  const player = playing.value ? document.getElementById(`player-${playing.value}`) : null;
+  if (!player) return;
+
+  const box = player.getBoundingClientRect();
+  if (box.bottom <= 0 || box.top >= window.innerHeight) playing.value = null;
+}
+
+onMounted(() => {
+  window.addEventListener('scroll', stopWhenOffScreen, { passive: true });
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', stopWhenOffScreen);
+});
 </script>
 
 <template>
@@ -177,6 +194,7 @@ const playing = ref<string | null>(null);
           <figure class="relative aspect-video w-full bg-black">
             <iframe
               v-if="playing === video.id"
+              :id="`player-${video.id}`"
               class="w-full h-full"
               :src="`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0`"
               :title="video.title"
@@ -211,6 +229,15 @@ const playing = ref<string | null>(null);
             <p class="text-xs text-gray-500">{{ video.channel }}</p>
             <p class="text-xs sm:text-sm">{{ video.note }}</p>
             <div class="card-actions justify-end">
+              <button
+                v-if="playing === video.id"
+                type="button"
+                class="btn btn-ghost btn-xs"
+                @click="playing = null"
+              >
+                {{ t('common.stop') }}
+                <Square :size="12" />
+              </button>
               <a
                 :href="`https://www.youtube.com/watch?v=${video.id}`"
                 target="_blank"
