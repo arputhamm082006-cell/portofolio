@@ -2,6 +2,7 @@
 import { ArrowRight } from 'lucide-vue-next';
 
 import { useI18n } from 'vue-i18n';
+import FollowEye from '../components/layout/FollowEye.vue';
 const { t } = useI18n();
 </script>
 
@@ -20,6 +21,10 @@ const { t } = useI18n();
         <h1 class="mb-5 text-3xl sm:text-5xl font-bold text-white">
           {{ t("common.name") }}
         </h1>
+        <!-- Eye that follows the mouse, right below the name -->
+        <div class="mb-5 flex justify-center">
+          <follow-eye />
+        </div>
         <p class="mb-5 px-2 sm:px-0 text-sm sm:text-base text-white font-bold">
           {{ t("landing-page.intro") }}
         </p>

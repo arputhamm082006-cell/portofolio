@@ -117,61 +117,56 @@ const fetchContributions = async() => {
 }
 
 /**
- * Load stored data from localStorage and check if it's still valid
+ * Load the stored contribution counts, if the copy is still fresh
  */
-const loadStoredData = (): boolean => {
+const loadStoredContributions = (): boolean => {
   const storedTimestamp = localStorage.getItem('githubDataTimestamp');
-  // Check if timestamp exists and is a valid number
-  if (storedTimestamp) {
-    const timestamp = parseInt(storedTimestamp, 10);
-    // Check if data is less than CACHE_DURATION old
-    if (Date.now() - timestamp < CACHE_DURATION) {
-      const storedGithubData = localStorage.getItem('githubData');
-      const storedCurrentYear = localStorage.getItem('currentYearContributions');
-      const storedLastYear = localStorage.getItem('lastYearContributions');
-      const storedAllTime = localStorage.getItem('allTimeContributions');
-      // Check if all required data exists
-      if (storedGithubData && storedCurrentYear && storedLastYear && storedAllTime) {
-        githubData.value = JSON.parse(storedGithubData);
-        currentYearContributions.value = Number(storedCurrentYear);
-        lastYearContributions.value = Number(storedLastYear);
-        allTimeContributions.value = Number(storedAllTime);
+  if (!storedTimestamp) return false;
 
-        return true;
-      }
-    }
-  }
+  const timestamp = parseInt(storedTimestamp, 10);
+  if (Date.now() - timestamp >= CACHE_DURATION) return false;
 
-  return false;
+  const storedCurrentYear = localStorage.getItem('currentYearContributions');
+  const storedLastYear = localStorage.getItem('lastYearContributions');
+  const storedAllTime = localStorage.getItem('allTimeContributions');
+  if (!storedCurrentYear || !storedLastYear || !storedAllTime) return false;
+
+  currentYearContributions.value = Number(storedCurrentYear);
+  lastYearContributions.value = Number(storedLastYear);
+  allTimeContributions.value = Number(storedAllTime);
+  return true;
 };
 
 onMounted(async () => {
-  // Only call APIs if no stored data is found
-  const dataLoadedFromStorage = loadStoredData();
-  if (!dataLoadedFromStorage) {
-    await Promise.all([fetchPublicStats(), fetchContributions()]);
-    // Store the result only when both requests worked, so an error is not cached.
-    if (githubError.value || errorContributions.value) return;
-    localStorage.setItem('githubData', JSON.stringify(githubData.value));
-    localStorage.setItem(
-      'currentYearContributions',
-      currentYearContributions.value.toString()
-    );
-    localStorage.setItem(
-      'lastYearContributions',
-      lastYearContributions.value.toString()
-    );
-    localStorage.setItem(
-      'allTimeContributions',
-      allTimeContributions.value.toString()
-    );
-    localStorage.setItem('githubDataTimestamp', Date.now().toString());
-  }
+  const contributionsLoadedFromStorage = loadStoredContributions();
+
+  // The profile is always fetched, so a new avatar or a new repo shows at once.
+  await fetchPublicStats();
+
+  if (contributionsLoadedFromStorage) return;
+
+  await fetchContributions();
+  // Store the result only when both requests worked, so an error is not cached.
+  if (githubError.value || errorContributions.value) return;
+
+  localStorage.setItem(
+    'currentYearContributions',
+    currentYearContributions.value.toString()
+  );
+  localStorage.setItem(
+    'lastYearContributions',
+    lastYearContributions.value.toString()
+  );
+  localStorage.setItem(
+    'allTimeContributions',
+    allTimeContributions.value.toString()
+  );
+  localStorage.setItem('githubDataTimestamp', Date.now().toString());
 });
 </script>
 
 <template>
-  <aside class="w-64 bg-base-200 p-4">
+  <aside class="w-64 p-4">
     <div class="stats stats-vertical shadow">
       <div class="stat">
         <div class="stat-figure text-secondary">

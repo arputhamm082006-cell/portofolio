@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-vue-next';
 
 import GithubStats from '../components/layout/GithubStats.vue';
 import NavMenu from '../components/layout/NavMenu.vue';
+import TriangleBackdrop from '../components/layout/TriangleBackdrop.vue';
 
 const { t } = useI18n();
 
@@ -75,13 +76,15 @@ function goNext() {
 </script>
 
 <template>
-  <div class="flex h-full">
+  <div class="relative flex h-full">
+    <!-- Triangle grid and the glow that follows the pointer, behind the content -->
+    <triangle-backdrop />
     <!-- Left-hand navigation panel styled with DaisyUI menu -->
-    <aside class="w-64 bg-base-200 p-4 hidden sm:flex">
+    <aside class="relative z-10 w-64 p-4 hidden sm:flex">
       <nav-menu />
     </aside>
     <!-- Main Content Area: Child routes render here -->
-    <main class="flex-1 p-4 relative max-w-[100vw] px-6 pb-16 xl:pe-2">
+    <main class="relative z-10 flex-1 p-4 max-w-[100vw] px-6 pb-16 xl:pe-2">
       <!-- Routed content or other page content goes here -->
       <router-view />
       <!-- Navigation buttons underneath router-view -->
@@ -113,7 +116,7 @@ function goNext() {
       </div>
     </main>
     <!-- Right Hand side panel -->
-    <div class="hidden sm:flex">
+    <div class="relative z-10 hidden sm:flex">
       <github-stats  />
     </div>
   </div>

@@ -6,22 +6,15 @@ const { t } = useI18n();
 const avatarUrl = ref<string>('');
 
 onMounted(() => {
-  // Try to get avatar from localStorage first (from GithubStats component)
-  const storedGithubData = localStorage.getItem('githubData');
-  if (storedGithubData) {
-    const githubData = JSON.parse(storedGithubData);
-    avatarUrl.value = githubData.avatar;
-  } else {
-    // Fallback: fetch directly from GitHub API
-    fetch('https://api.github.com/users/arputhamm082006-cell')
-      .then(res => res.json())
-      .then(data => {
-        avatarUrl.value = data.avatar_url || '';
-      })
-      .catch(() => {
-        avatarUrl.value = '';
-      });
-  }
+  // Always ask GitHub, so a new profile picture shows at once
+  fetch('https://api.github.com/users/arputhamm082006-cell')
+    .then(res => res.json())
+    .then(data => {
+      avatarUrl.value = data.avatar_url || '';
+    })
+    .catch(() => {
+      avatarUrl.value = '';
+    });
 });
 </script>
 
