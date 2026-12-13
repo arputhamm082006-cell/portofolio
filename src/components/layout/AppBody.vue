@@ -32,20 +32,13 @@ const showVideo = computed(() => route.path !== "/");
     <div class="drawer-content flex flex-col">
       <!-- Navbar with video background -->
       <div class="navbar sticky top-0 z-30  bg-base-100 w-full relative">
-        <!-- Video Background (behind navbar content) -->
-        <video
+        <!-- Background image (behind navbar content); the background video is not in the repo -->
+        <div
           v-show="showVideo"
-          class="absolute inset-0 w-full h-full object-cover z-0"
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="auto"
-          poster="/img/navbar-poster.png"
-        >
-          <source src="/video/background.mp4" type="video/mp4" />
-          {{ t("domain.video-not-supported") }}
-        </video>
+          class="absolute inset-0 w-full h-full z-0 bg-cover bg-center"
+          style="background-image: url('/img/navbar-poster.png')"
+          aria-hidden="true"
+        ></div>
         <!-- Navbar Content -->
         <div class="relative z-10 flex items-center w-full">
           <!-- Left Trigger (Mobile) -->

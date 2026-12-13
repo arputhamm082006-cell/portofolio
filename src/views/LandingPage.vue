@@ -7,19 +7,14 @@ const { t } = useI18n();
 
 <template>
   <div class="relative hero min-h-screen overflow-hidden">
-    <!-- Video Background -->
-    <video
-      autoplay
-      loop
-      muted
-      playsinline
-      preload="auto"
-      poster="/img/desktop-poster.png"
-      class="absolute top-0 left-0 w-full h-full object-cover"
-    >
-      <source src="/video/background.mp4" type="video/mp4" />
-      {{ t("domain.video-not-supported") }}
-    </video>
+    <!-- Background image (the background video is not in the repo) -->
+    <div
+      class="absolute top-0 left-0 w-full h-full bg-cover bg-center"
+      style="background-image: url('/img/desktop-poster.png')"
+      aria-hidden="true"
+    ></div>
+    <!-- Dark layer so the white text stays readable -->
+    <div class="absolute inset-0 bg-black/25" aria-hidden="true"></div>
     <div class="relative hero-content flex-col px-4 sm:px-8">
       <div class="text-center">
         <h1 class="mb-5 text-3xl sm:text-5xl font-bold text-white">
