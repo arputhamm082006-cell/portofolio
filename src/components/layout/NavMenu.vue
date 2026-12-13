@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
 
@@ -7,7 +6,7 @@ const emit = defineEmits(['link-clicked'])
 </script>
 
 <template>
-  <ul class="menu bg-base-200 min-h-full w-60">
+  <ul class="menu w-60">
     <li>
       <h2 class="menu-title">{{ t("common.started") }}</h2>
       <ul>
@@ -50,3 +49,26 @@ const emit = defineEmits(['link-clicked'])
     </li>
   </ul>
 </template>
+
+<style scoped>
+/* Slide the title to the right and grow it a little on hover, like the cards */
+li > a {
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+li > a:hover {
+  transform: translateX(0.4rem) scale(1.04);
+}
+
+li > a:active {
+  transform: translateX(0.2rem) scale(0.99);
+}
+
+li > a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+</style>
