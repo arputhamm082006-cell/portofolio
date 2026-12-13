@@ -1,0 +1,70 @@
+﻿{
+    "common":  {
+                   "get-started":  "시작하기",
+                   "started":  "시작 중",
+                   "name":  "M.Arputham",
+                   "theme":  "테마",
+                   "stats":  "통계",
+                   "previous":  "이전",
+                   "next":  "다음",
+                   "now":  "지금",
+                   "all":  "전체",
+                   "settings":  "설정",
+                   "resources":  "리소스",
+                   "live":  "라이브",
+                   "published":  "게시됨",
+                   "read-more":  "더 읽기",
+                   "professional":  "전문가",
+                   "personal":  "개인",
+                   "download":  "다운로드",
+                   "app-store":  "App Store"
+               },
+    "tech":  {
+                 "frontend":  "프론트엔드",
+                 "backend":  "백엔드",
+                 "react":  "React",
+                 "vue":  "Vue.js",
+                 "github":  "GitHub",
+                 "linkedin":  "LinkedIn",
+                 "medium":  "Medium",
+                 "full-stack":  "풀스택 개발",
+                 "cloud":  "클라우드 서비스",
+                 "test-docs":  "테스트 및 문서",
+                 "legacy":  "레거시 및 다양한 스택"
+             },
+    "domain":  {
+                   "video-not-supported":  "사용 중인 브라우저는 비디오 태그를 지원하지 않습니다",
+                   "pdf-not-supported":  "모바일에서는 이력서를 PDF로 미리 볼 수 없습니다. 대신 다운로드하시기 바랍니다.",
+                   "contact":  "연락처",
+                   "work-experience":  "경력",
+                   "skills":  "기술",
+                   "about-me":  "소개",
+                   "projects":  "프로젝트",
+                   "blogs":  "블로그",
+                   "cv":  "이력서",
+                   "cv-last-updated":  "이력서 최종 업데이트: 2025년 12월",
+                   "help-translate":  "번역 도와주세요!",
+                   "inacurate":  "부정확한 번역"
+               },
+    "skills":  {
+                   "intermediate":  "중급",
+                   "proficient":  "능숙",
+                   "work-place":  "직장",
+                   "frameworks":  "프레임워크",
+                   "languages":  "언어",
+                   "design-styling":  "디자인 및 스타일",
+                   "development-toolchain":  "개발 도구 모음",
+                   "testing-docs":  "테스트 및 문서",
+                   "cloud-infrastructure":  "클라우드 및 인프라",
+                   "pro":  "Pro",
+                   "proficiency":  "숙련도"
+               },
+    "stats":  {
+                  "total":  "총 저장소",
+                  "total-contributions":  "총 기여",
+                  "last-year":  "지난 해에",
+                  "github-name":  "{name}",
+                  "github-bio":  "{bio}",
+                  "start-date":  "2019년 10월 5일"
+              }
+}

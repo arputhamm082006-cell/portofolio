@@ -1,0 +1,70 @@
+﻿{
+    "common":  {
+                   "get-started":  "开始",
+                   "started":  "正在启动",
+                   "name":  "M.Arputham",
+                   "theme":  "主题",
+                   "stats":  "统计",
+                   "previous":  "上一个",
+                   "next":  "下一个",
+                   "now":  "现在",
+                   "all":  "全部",
+                   "settings":  "设置",
+                   "resources":  "资源",
+                   "live":  "实时",
+                   "published":  "已发布",
+                   "read-more":  "阅读更多",
+                   "professional":  "专业",
+                   "personal":  "个人",
+                   "download":  "下载",
+                   "app-store":  "App Store"
+               },
+    "tech":  {
+                 "frontend":  "前端",
+                 "backend":  "后端",
+                 "react":  "React",
+                 "vue":  "Vue.js",
+                 "github":  "GitHub",
+                 "linkedin":  "LinkedIn",
+                 "medium":  "Medium",
+                 "full-stack":  "全栈开发",
+                 "cloud":  "云服务",
+                 "test-docs":  "测试与文档",
+                 "legacy":  "遗留与多样化技术栈"
+             },
+    "domain":  {
+                   "video-not-supported":  "您的浏览器不支持 video 标签",
+                   "pdf-not-supported":  "无法在移动设备上预览 PDF 格式的简历，请随意下载。",
+                   "contact":  "联系",
+                   "work-experience":  "工作经历",
+                   "skills":  "技能",
+                   "about-me":  "关于我",
+                   "projects":  "项目",
+                   "blogs":  "博客",
+                   "cv":  "简历",
+                   "cv-last-updated":  "简历最后更新：2025年12月",
+                   "help-translate":  "帮助我翻译！",
+                   "inacurate":  "翻译不准确"
+               },
+    "skills":  {
+                   "intermediate":  "中级",
+                   "proficient":  "熟练",
+                   "work-place":  "职场",
+                   "frameworks":  "开发框架",
+                   "languages":  "编程语言",
+                   "design-styling":  "设计与风格",
+                   "development-toolchain":  "开发工具链",
+                   "testing-docs":  "测试与文档",
+                   "cloud-infrastructure":  "云与基础设施",
+                   "pro":  "Pro",
+                   "proficiency":  "熟练度"
+               },
+    "stats":  {
+                  "total":  "仓库总数",
+                  "total-contributions":  "贡献总数",
+                  "last-year":  "过去一年",
+                  "github-name":  "{name}",
+                  "github-bio":  "{bio}",
+                  "start-date":  "2019年10月5日"
+              }
+}

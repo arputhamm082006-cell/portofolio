@@ -1,0 +1,70 @@
+﻿{
+    "common":  {
+                   "get-started":  "Empezar",
+                   "started":  "Poniéndose en marcha",
+                   "name":  "M.Arputham",
+                   "theme":  "Tema",
+                   "stats":  "Estadísticas",
+                   "previous":  "Anterior",
+                   "next":  "Siguiente",
+                   "now":  "Ahora",
+                   "all":  "Todo",
+                   "settings":  "Ajustes",
+                   "resources":  "Recursos",
+                   "live":  "En Vivo",
+                   "published":  "Publicado",
+                   "read-more":  "Leer Más",
+                   "professional":  "Profesional",
+                   "personal":  "Personal",
+                   "download":  "Descargar",
+                   "app-store":  "App Store"
+               },
+    "tech":  {
+                 "frontend":  "Front-end",
+                 "backend":  "Back-end",
+                 "react":  "React",
+                 "vue":  "Vue.js",
+                 "github":  "GitHub",
+                 "linkedin":  "LinkedIn",
+                 "medium":  "Medium",
+                 "full-stack":  "Desarrollo Full-Stack",
+                 "cloud":  "Servicios en la Nube",
+                 "test-docs":  "Pruebas y Documentación",
+                 "legacy":  "Stacks Legacy y Diversos"
+             },
+    "domain":  {
+                   "video-not-supported":  "Tu navegador no soporta la etiqueta de video",
+                   "pdf-not-supported":  "No es posible obtener una vista previa del CV como PDF en el móvil, no dudes en descargarlo en su lugar.",
+                   "contact":  "Contacto",
+                   "work-experience":  "Experiencia Laboral",
+                   "skills":  "Habilidades",
+                   "about-me":  "Acerca de Mí",
+                   "projects":  "Proyectos",
+                   "blogs":  "Bitácora",
+                   "cv":  "CV",
+                   "cv-last-updated":  "CV actualizado por última vez: diciembre de 2025",
+                   "help-translate":  "Ayudame a traducir!",
+                   "inacurate":  "Traducción inexacta"
+               },
+    "skills":  {
+                   "intermediate":  "Intermedio",
+                   "proficient":  "Competente",
+                   "work-place":  "Profesional",
+                   "frameworks":  "Marcos",
+                   "languages":  "Lenguajes",
+                   "design-styling":  "Diseño y Estilo",
+                   "development-toolchain":  "Herramientas de Desarrollo",
+                   "testing-docs":  "Pruebas y Documentación",
+                   "cloud-infrastructure":  "Nube e Infraestructura",
+                   "pro":  "Pro",
+                   "proficiency":  "Competencia"
+               },
+    "stats":  {
+                  "total":  "Total de Repositorios",
+                  "total-contributions":  "Total de Contribuciones",
+                  "last-year":  "En el Último Año",
+                  "github-name":  "{name}",
+                  "github-bio":  "{bio}",
+                  "start-date":  "5 de octubre de 2019"
+              }
+}

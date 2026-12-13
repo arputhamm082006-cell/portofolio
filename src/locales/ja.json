@@ -1,0 +1,70 @@
+﻿{
+    "common":  {
+                   "get-started":  "はじめに",
+                   "started":  "開始中",
+                   "name":  "M.Arputham",
+                   "theme":  "テーマ",
+                   "stats":  "統計",
+                   "previous":  "前へ",
+                   "next":  "次へ",
+                   "now":  "今すぐ",
+                   "all":  "すべて",
+                   "settings":  "設定",
+                   "resources":  "リソース",
+                   "live":  "ライブ",
+                   "published":  "公開",
+                   "read-more":  "続きを読む",
+                   "professional":  "プロフェッショナル",
+                   "personal":  "パーソナル",
+                   "download":  "ダウンロード",
+                   "app-store":  "App Store"
+               },
+    "tech":  {
+                 "frontend":  "フロントエンド",
+                 "backend":  "バックエンド",
+                 "react":  "React",
+                 "vue":  "Vue.js",
+                 "github":  "GitHub",
+                 "linkedin":  "LinkedIn",
+                 "medium":  "Medium",
+                 "full-stack":  "フルスタック開発",
+                 "cloud":  "クラウドサービス",
+                 "test-docs":  "テストとドキュメント",
+                 "legacy":  "レガシー＆多様なスタック"
+             },
+    "domain":  {
+                   "video-not-supported":  "お使いのブラウザは video タグをサポートしていません",
+                   "pdf-not-supported":  "モバイルでは履歴書を PDF としてプレビューできません。代わりにダウンロードしてください。",
+                   "contact":  "連絡先",
+                   "work-experience":  "職務経歴",
+                   "skills":  "スキル",
+                   "about-me":  "自己紹介",
+                   "projects":  "プロジェクト",
+                   "blogs":  "ブログ",
+                   "cv":  "履歴書",
+                   "cv-last-updated":  "履歴書の最終更新：2025年12月",
+                   "help-translate":  "翻訳を手伝ってください",
+                   "inacurate":  "不正確な翻訳"
+               },
+    "skills":  {
+                   "intermediate":  "中級",
+                   "proficient":  "熟練",
+                   "work-place":  "職場",
+                   "frameworks":  "開発フレームワーク",
+                   "languages":  "プログラミング言語",
+                   "design-styling":  "デザイン \u0026 スタイリング",
+                   "development-toolchain":  "開発ツールチェーン",
+                   "testing-docs":  "テスト \u0026 ドキュメント",
+                   "cloud-infrastructure":  "クラウド \u0026 インフラ",
+                   "pro":  "Pro",
+                   "proficiency":  "熟練度"
+               },
+    "stats":  {
+                  "total":  "総リポジトリ数",
+                  "total-contributions":  "総貢献数",
+                  "last-year":  "過去1年",
+                  "github-name":  "{name}",
+                  "github-bio":  "{bio}",
+                  "start-date":  "2019年10月5日"
+              }
+}

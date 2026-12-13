@@ -1,0 +1,70 @@
+﻿{
+    "common":  {
+                   "get-started":  "Commencer",
+                   "started":  "En cours de démarrage",
+                   "name":  "M.Arputham",
+                   "theme":  "Thème",
+                   "stats":  "Statistiques",
+                   "previous":  "Précédent",
+                   "next":  "Suivant",
+                   "now":  "Maintenant",
+                   "all":  "Tout",
+                   "settings":  "Paramètres",
+                   "resources":  "Ressources",
+                   "live":  "En direct",
+                   "published":  "Publié",
+                   "read-more":  "Lire la suite",
+                   "professional":  "Professionnel",
+                   "personal":  "Personnel",
+                   "download":  "Télécharger",
+                   "app-store":  "App Store"
+               },
+    "tech":  {
+                 "frontend":  "Front-end",
+                 "backend":  "Back-end",
+                 "react":  "React",
+                 "vue":  "Vue.js",
+                 "github":  "GitHub",
+                 "linkedin":  "LinkedIn",
+                 "medium":  "Medium",
+                 "full-stack":  "Développement Full-Stack",
+                 "cloud":  "Services Cloud",
+                 "test-docs":  "Tests et Documentation",
+                 "legacy":  "Stacks Hérités \u0026 Diversifiés"
+             },
+    "domain":  {
+                   "video-not-supported":  "Votre navigateur ne prend pas en charge la balise vidéo",
+                   "pdf-not-supported":  "Impossible de prévisualiser le CV au format PDF sur mobile, n\u0027hésitez pas à le télécharger à la place.",
+                   "contact":  "Contact",
+                   "work-experience":  "Expérience Professionnelle",
+                   "skills":  "Compétences",
+                   "about-me":  "À Propos",
+                   "projects":  "Projets",
+                   "blogs":  "Agenda",
+                   "cv":  "CV",
+                   "cv-last-updated":  "CV mis à jour en : décembre 2025",
+                   "help-translate":  "Aidez-moi à traduire!",
+                   "inacurate":  "Traduction inexacte"
+               },
+    "skills":  {
+                   "intermediate":  "Intermédiaire",
+                   "proficient":  "Compétent",
+                   "work-place":  "Professionnel",
+                   "frameworks":  "Cadres de développement",
+                   "languages":  "Langages",
+                   "design-styling":  "Design \u0026 Style",
+                   "development-toolchain":  "Outils de développement",
+                   "testing-docs":  "Tests et Documentation",
+                   "cloud-infrastructure":  "Cloud \u0026 Infrastructure",
+                   "pro":  "Pro",
+                   "proficiency":  "Compétence"
+               },
+    "stats":  {
+                  "total":  "Total des Répertoires",
+                  "total-contributions":  "Contributions Totales",
+                  "last-year":  "L\u0027année Dernière",
+                  "github-name":  "{name}",
+                  "github-bio":  "{bio}",
+                  "start-date":  "5 octobre 2019"
+              }
+}
